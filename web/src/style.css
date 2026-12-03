@@ -1,0 +1,62 @@
+:root {
+  --blue: #1d4ed8;
+  --red: #b91c1c;
+  --green: #15803d;
+  --bg: #f1f5f9;
+  --card: #fff;
+  --text: #0f172a;
+  --muted: #64748b;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  background: var(--blue);
+  color: #fff;
+}
+.topbar h1 { font-size: 1.15rem; margin: 0; }
+#user-area { display: flex; align-items: center; gap: 0.75rem; font-size: 0.9rem; }
+.user-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 40vw; }
+
+main { max-width: 900px; margin: 0 auto; padding: 1rem; display: grid; gap: 1rem; }
+
+.card { background: var(--card); border-radius: 12px; padding: 1rem 1.25rem; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08); }
+.card h2 { font-size: 1.1rem; margin-top: 0; }
+.center { text-align: center; }
+.muted { color: var(--muted); font-size: 0.85rem; }
+.error { color: var(--red); }
+
+button { font: inherit; border: 0; border-radius: 8px; padding: 0.6rem 1rem; cursor: pointer; }
+button:disabled { opacity: 0.6; cursor: wait; }
+button.primary { background: var(--blue); color: #fff; }
+button.danger { background: #fee2e2; color: var(--red); }
+button.small { padding: 0.4rem 0.7rem; font-size: 0.85rem; }
+button.link { background: transparent; color: #fff; text-decoration: underline; padding: 0; }
+
+.add-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.75rem; align-items: end; }
+.add-form label { display: grid; gap: 0.25rem; font-size: 0.85rem; font-weight: 600; }
+.add-form input { font: inherit; padding: 0.5rem; border: 1px solid #cbd5e1; border-radius: 8px; width: 100%; }
+.add-form input[name='origin'], .add-form input[name='destination'] { text-transform: uppercase; }
+
+.path-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+.path-head h3 { margin: 0 0 0.25rem; font-size: 1.3rem; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.75rem; margin: 1rem 0; }
+.stats > div { display: grid; gap: 0.15rem; }
+.label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.value { font-size: 1.35rem; font-weight: 700; }
+.trend { font-size: 1rem; }
+.trend.up { color: var(--red); }
+.trend.down { color: var(--green); }
+.trend.flat { color: var(--muted); }
+
+.chart-wrap { position: relative; height: 220px; }
